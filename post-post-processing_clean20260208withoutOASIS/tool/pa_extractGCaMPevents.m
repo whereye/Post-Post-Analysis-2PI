@@ -1,0 +1,73 @@
+function GCaMPevent = pa_extractGCaMPevents(data, c, dataMatrix)
+    % 输入：
+    % - data：结构体，包含 frameRate
+    % - c：用于计算threshold的倍数因子
+    % - dataMatrix：n × N，每行一个ROI，每列一个frame
+
+    [n, N] = size(dataMatrix);
+    frameRate = data.frameRate;
+    minFrames = ceil(0.2 * frameRate);  % event最短持续帧数
+
+    % 初始化结构体
+    GCaMPevent.DFF_mean = mean(dataMatrix, 2);
+    GCaMPevent.DFF_std = std(dataMatrix, 0, 2);
+    GCaMPevent.threshold = c * GCaMPevent.DFF_std; % 2026/1/4发现有误，这里没有加均值！
+    GCaMPevent.eventFrame = cell(1, n);
+    GCaMPevent.eventAmp = cell(1, n);
+    GCaMPevent.event_std = cell(1, n);
+    GCaMPevent.event_mean = cell(1, n);
+
+    % 遍历每个 ROI
+    for i = 1:n
+        trace = dataMatrix(i, :);
+        thr = GCaMPevent.threshold(i);
+        meanVal = GCaMPevent.DFF_mean(i);
+
+        % 标记所有大于阈值的点
+        aboveThr = trace > thr;
+
+        % 寻找event_std片段
+        
+        % [0, aboveThr, 0] 在aboveThr头尾加上0
+        % diff([]) 计算相邻差分，后减前，开始点为1 (1-0), 结束点为-1 (0-(-1))
+        d = diff([0, aboveThr, 0]);
+        starts = find(d == 1); % find表示找出索引值
+        ends = find(d == -1) - 1;
+
+        validEvents = {};
+        peaks = [];
+        peakFrames = [];
+        meanEvents = {};
+
+        for j = 1:length(starts)
+            segStart = starts(j);
+            segEnd = ends(j);
+            if (segEnd - segStart + 1) >= minFrames
+                eventFrames = segStart:segEnd;
+                validEvents{end+1} = eventFrames;  % event_std
+
+                % 找eventFrame 和 eventAmp
+                [amp, idx] = max(trace(eventFrames));
+                peakFrames(end+1) = eventFrames(idx);  % 相对frame
+                peaks(end+1) = amp;
+
+                % 找event_mean: 以 mean 为下界，向两边扩展
+                left = peakFrames(end);
+                while left > 1 && trace(left) > meanVal
+                    left = left - 1;
+                end
+                right = peakFrames(end);
+                while right < N && trace(right) > meanVal
+                    right = right + 1;
+                end
+                meanEvents{end+1} = left:right;
+            end
+        end
+
+        % 存入结构体
+        GCaMPevent.event_std{i} = validEvents;
+        GCaMPevent.eventFrame{i} = peakFrames;
+        GCaMPevent.eventAmp{i} = peaks;
+        GCaMPevent.event_mean{i} = meanEvents;
+    end
+end
