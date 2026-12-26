@@ -44,7 +44,7 @@ function data = ha_plotTraces(data, dataMatrix, index, frameDuration, line, figS
     
 % %   【方式三】用统一的倍率进行等比放大
     for i = 1:size(dataMatrix, 1)
-        maxVal = 200;
+        maxVal = 100;
         normalizedData(i,:) = dataMatrix(i,:) / maxVal;
     end 
 

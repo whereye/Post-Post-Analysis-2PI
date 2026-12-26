@@ -9,7 +9,7 @@ function processedData = fa_filterData_pickedFrames(data, index)
     % ca代码是保留特定的ROI，而cb是保留特定的frame duration；
     % 因此，cb代码都是针对 ROI数量×total frames格式的double；
     
-    task2 = {'raw_F', 'neuropil_F', 'r_neuropil', 'DFF_raw', 'DFF', 'maskCoordinates'}; % 格式为 N×n 参数，其中n为任意整数，N为ROI的数量；
+    task2 = {'raw_F', 'neuropil_F', 'r_neuropil', 'DFF_raw', 'DFF'}; % 格式为 N×n 参数，其中n为任意整数，N为ROI的数量；
     task3 = {'source', 'denoisedF', 'spike', 'denoisedF_binaryzation', 'spike_binaryzation', 'spike_count'}; % oasis相关参数
     
     %% 数据保留相关代码 ——Weiyi Ye @ Chenlab, ZIDD 2025/5/26

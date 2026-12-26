@@ -7,7 +7,7 @@
 
 %% 输入参数【index】为需要保留的ROI的索引值
 % 输入格式举例：index = [2 3 5 7 11 13 17 19 23 29];
-index = [ ];
+index = 1:50;
 
 %% 运行保留所述索引值的代码，并将处理的过程写入到analyzedProcess中
 data = ea_filterData(data, index);

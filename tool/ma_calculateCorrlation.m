@@ -30,6 +30,15 @@ function data = ma_calculateCorrlation(index, dataMatrix, frameDuration, data)
     mask = ~eye(size(correlationIndex));
     values = correlationIndex(mask);
     mean_corr=nanmean(values);
+    
+    % 计算每个 neuron 与其他所有 neuron 的平均 correlation index
+    correlationIndex_noSelf = correlationIndex;
+
+    % 将对角线上的 1 去掉，避免自己和自己的相关性影响平均值
+    correlationIndex_noSelf(eye(size(correlationIndex_noSelf)) == 1) = NaN;
+
+    % 对每一行求平均，即每个 neuron 和其他 neuron 的平均相关性
+    data.correlationIndex_cell = mean(correlationIndex_noSelf, 2, 'omitnan');
 
     data.correlationIndex = correlationIndex;
     data.mean_corr = mean_corr;

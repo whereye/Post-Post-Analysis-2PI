@@ -7,7 +7,7 @@
 dataMatrix = data.DFF;
 
 % 【模式3】输入多个刺激的时间点，根据时间点判断duration的起止点
-stimSum = [501 917 1507 2004];
+stimSum =[505 1001 1504 2007];
 preFrame = 10;
 postFrame = 25;
 

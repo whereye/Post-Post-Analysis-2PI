@@ -33,7 +33,7 @@ function data = hb_plotEvent(data, dataMatrix, index, frameDuration, line, figSi
 
 %   【方式二】用统一的倍率进行等比放大
     for i = 1:size(dataMatrix, 1)
-        maxVal = 200;
+        maxVal = 100;
         normalizedData(i,:) = dataMatrix(i,:) / maxVal;
     end
     

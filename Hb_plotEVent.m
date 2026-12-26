@@ -17,13 +17,18 @@
 
 % 针对输入的数据类型
 dataMatrix = data.DFF;  
+% dataMatrix = data.oasis.denoisedF;
 frameDuration = [];
 index = [];
+% index = [];
 
 % 针对显示效果
-figSize = [900 400];
-xyRatio = [9 4];
-line = [];
+% figSize = [400 300];
+% xyRatio = [4 3];
+figSize = [1000 500];
+xyRatio = [2 1];
+
+line =[505 1001 1504 2007];
 showXYTicks = true;
 
 showXYLabels = false;

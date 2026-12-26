@@ -5,7 +5,7 @@
 
 %% 输入参数设置
 rawData = data.DFF;
-duration = [ 1 2000];
+duration =  [495 525];
 threshold = 50;
 mode = 3;
 

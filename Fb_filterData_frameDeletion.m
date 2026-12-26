@@ -5,7 +5,7 @@
 
 %% 输入【index_start】和【index_end】
 % 输入格式举例：index_start = 2;
-index = [720 763 1185 1238];
+index = [93 143 305 361 833 902 1547 1617];
 
 raw_index = 1:data.numFrames;
 toDelete = [];

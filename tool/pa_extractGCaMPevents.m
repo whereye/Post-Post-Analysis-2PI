@@ -1,12 +1,12 @@
-function GCaMPevent = pa_extractGCaMPevents(data, c, dataMatrix)
+function GCaMPevent = pa_extractGCaMPevents(data, c, dataMatrix, minFrames, maxFrames)
     % 输入：
     % - data：结构体，包含 frameRate
     % - c：用于计算threshold的倍数因子
     % - dataMatrix：n × N，每行一个ROI，每列一个frame
 
     [n, N] = size(dataMatrix);
-    frameRate = data.frameRate;
-    minFrames = ceil(0.2 * frameRate);  % event最短持续帧数
+%     frameRate = data.frameRate;
+%     minFrames = ceil(minFrame * frameRate);  % event最短持续帧数
 
     % 初始化结构体
     GCaMPevent.DFF_mean = mean(dataMatrix, 2);
@@ -42,7 +42,7 @@ function GCaMPevent = pa_extractGCaMPevents(data, c, dataMatrix)
         for j = 1:length(starts)
             segStart = starts(j);
             segEnd = ends(j);
-            if (segEnd - segStart + 1) >= minFrames
+            if (segEnd - segStart + 1) >= minFrames && (segEnd - segStart + 1)<= maxFrames
                 eventFrames = segStart:segEnd;
                 validEvents{end+1} = eventFrames;  % event_std
 

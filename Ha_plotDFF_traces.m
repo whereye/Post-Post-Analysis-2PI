@@ -18,14 +18,15 @@
 % 针对输入的数据类型
 dataMatrix = data.DFF;
 % dataMatrix = data.oasis.denoisedF;
-frameDuration = [ ];
+% dataMatrix = data.oasis.spike;
+frameDuration =[495 525];
 index = [];
 index_picked = [];
 
 % 针对显示效果
 figSize = [1000 500];
 xyRatio = [10 5];
-line =[ ];
+line =[505];
 showXYTicks = true;
 showXYLabels = false;
 lineWidth = 1;

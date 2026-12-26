@@ -1,3 +1,14 @@
+% clear index_delete;
+%% 刺激响应与分窗 AUC 示例流程
+Ba_copyData;
+Ca_maskCoordinates;
+Da_denoised_and_deconvolve;
+Ga_heatMap_raw;
+Ha_plotDFF_traces;
+Pa_extractGCaMPevents;
+Ia_aveProj_withROI;
+Ra_EvokedNeuronAnalysis;
+Kc_calculateAUC_batch;
 %% 【方案1】全流程基于event自动化处理
 % Ba_copyData;
 % Ca_maskCoordinates;
@@ -14,6 +25,7 @@
 % Nb_sortedCorrelation_heatMap;
 % Oa_correlation_ROImap;
 % Kc_calculateAUC_batch;
+% Kb_calculateAUC_wholeTrace;
 
 %% 【方案2】完成方案1运行后，需要使用Fb删除z轴波动的信号。填写完Fb后运行下述程序
 % Fb_filterData_frameDeletion;

@@ -23,14 +23,16 @@
 % 针对输入的数据类型
 dataMatrix = data.DFF;  
 % dataMatrix = data.oasis.denoisedF;
-frameDuration = [];
+frameDuration =  [495 525];
 index = []; 
 
 % 针对显示效果
-colorRange = [0 100];
-figSize = [900 400];
-xyRatio = [9 4];
-whiteLine = [];
+colorRange = [0 50];
+figSize = [300 500];
+xyRatio = [3 5];
+% figSize = [1000 500];
+% xyRatio = [2 1];
+whiteLine =[505];
 mapType = 'jet'; % 常用colormap包括: 'jet', 'parula', 'hot', 'cool'
 showXYTicks = true;
 showColorbar = true;

@@ -1,16 +1,16 @@
 % 依次读取excel中的地址，然后生成一个汇总的.mat文件
 xlname = 'folders.xlsx'; % 请填写数据文件夹清单路径
+savedName = 'dataSum';
 folder = readcell(xlname);
 folder = folder(~cellfun(@(x) isempty(x) || (isstring(x)&&strlength(x)==0), folder)); % 清理空行
 dataCount = numel(folder);
 
-dataCollected = {'mean_corr',...
-                 'GCaMPevent.mean_all_Amp',...
+dataCollected = {'GCaMPevent.mean_all_Amp',...
                  'GCaMPevent.mean_all_duration_mean',...
                  'GCaMPevent.event_all_freq',...
                  'mean_AUC'};
 
-dataSumName   = {'mean_corr','eventAmp','eventDuration','eventFreq','mean_AUC'};
+dataSumName   = {'eventAmp','eventDuration','eventFreq','mean_AUC'};
 
 % 按字段存储每个文件夹的统计值。
 dataSum = struct();
@@ -48,7 +48,7 @@ for i = 1:dataCount
 end
 
 % 如果你想保存汇总结果
-save('dataSum_spontaneous.mat','dataSum');
+save(savedName,'dataSum');
 
 
 %% ====== 辅助函数：支持 'a.b.c' 这种字段路径 ======

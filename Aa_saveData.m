@@ -44,7 +44,7 @@ function data = Aa_saveData(data)
     % 【filename】为保存经过上述处理的数据的文件名
     % [e.g.] filename = 'AnalyzedData.mat'
     % 则截止调用该代码之前的数据会被保存在当前文件夹的AnalyzedData.mat中
-    filename = 'AnalyzedData.mat'; % 请输入'xxx.mat'，注意英文输入前后单引号
+    filename = 'AnalyzedData1.mat'; % 请输入'xxx.mat'，注意英文输入前后单引号
     
     save(filename, 'data');
 end
