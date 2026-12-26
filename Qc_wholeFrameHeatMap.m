@@ -21,7 +21,8 @@ end
 
 %% 输入参数
 figSize = [600 600];
-colorRange = [0 20];
+% colorRange = [0 20];  % 实测示例
+colorRange = [];  % [] 由图像数据自动确定
 showColorbar = false;
 xyRatio = 1;
 mapType = 'jet'; % 常用colormap包括: 'jet', 'parula', 'hot', 'cool', 'turbo'

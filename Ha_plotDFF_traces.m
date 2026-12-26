@@ -19,14 +19,18 @@
 dataMatrix = data.DFF;
 % dataMatrix = data.oasis.denoisedF;
 % dataMatrix = data.oasis.spike;
-frameDuration =[495 525];
+% frameDuration = [495 525];  % 实测示例
+frameDuration = [];  % [] 绘制全部帧，也可填 [起始帧 终止帧]
 index = [];
 index_picked = [];
 
 % 针对显示效果
-figSize = [1000 500];
-xyRatio = [10 5];
-line =[505];
+% figSize = [1000 500];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% xyRatio = [10 5];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
+% line = [505];  % 实测示例
+line = [];  % [] 不画刺激标记线
 showXYTicks = true;
 showXYLabels = false;
 lineWidth = 1;

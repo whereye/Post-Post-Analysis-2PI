@@ -23,16 +23,21 @@
 % 针对输入的数据类型
 dataMatrix = data.DFF;  
 % dataMatrix = data.oasis.denoisedF;
-frameDuration =  [495 525];
+% frameDuration = [495 525];  % 实测示例
+frameDuration = [];  % [] 绘制全部帧，也可填 [起始帧 终止帧]
 index = []; 
 
 % 针对显示效果
-colorRange = [0 50];
-figSize = [300 500];
-xyRatio = [3 5];
+% colorRange = [0 50];  % 实测示例
+colorRange = [];  % [] 自动选择色标范围
+% figSize = [300 500];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% xyRatio = [3 5];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
 % figSize = [1000 500];
 % xyRatio = [2 1];
-whiteLine =[505];
+% whiteLine = [505];  % 实测示例
+whiteLine = [];  % [] 不画刺激标记线
 mapType = 'jet'; % 常用colormap包括: 'jet', 'parula', 'hot', 'cool'
 showXYTicks = true;
 showColorbar = true;

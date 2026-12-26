@@ -5,9 +5,21 @@
 
 %% 输入参数设置
 rawData = data.DFF;
-duration =  [495 525];
-threshold = 50;
-mode = 3;
+% duration = [495 525];  % 实测示例
+duration = [];  % 留空时按全程排序
+if isempty(duration)
+    duration = [1 size(rawData, 2)];
+end
+% threshold = 50;  % 实测示例
+threshold = [];  % 模式 1、3 需填写阈值
+% mode = 3;  % 实测示例
+mode = [];  % 1 按阈值，2 按峰值，3 混合。留空沿用混合模式
+if isempty(mode), mode = 3; end
+validateattributes(mode, {'numeric'}, {'scalar','integer','>=',1,'<=',3});
+if ismember(mode,[1 3]) && isempty(threshold)
+    disp('跳过 Ja，当前排序模式需要填写 threshold。');
+    return
+end
 
 %% 排序模式选择
 if mode == 1

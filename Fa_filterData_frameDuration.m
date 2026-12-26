@@ -5,8 +5,16 @@
 
 %% 输入【index_start】和【index_end】
 % 输入格式举例：index_start = 2;
-index_start = 700;
-index_end = 1200;
+% index_start = 700;  % 实测示例
+index_start = [];  % 起始帧编号（含）
+% index_end = 1200;  % 实测示例
+index_end = [];  % 终止帧编号（含），任一留空则跳过
+if isempty(index_start) || isempty(index_end)
+    disp('跳过 Fa，请先填写帧范围。');
+    return
+end
+validateattributes(index_start, {'numeric'}, {'scalar','integer','positive'});
+validateattributes(index_end, {'numeric'}, {'scalar','integer','>=',index_start,'<=',data.numFrames});
 
 %% 通过输入的起始和终止值，得到需要保留的数据的索引值
 index_range = index_start:index_end;

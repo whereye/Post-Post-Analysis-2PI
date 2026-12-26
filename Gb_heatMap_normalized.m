@@ -22,10 +22,13 @@ frameDuration = [];
 index = [ ];   
 
 % 针对显示效果
-colorRange = [0 1];
+% colorRange = [0 1];  % 实测示例
+colorRange = [];  % [] 使用绘图函数默认色标
 
-figSize = [1500 1000];
-xyRatio = [15 10];
+% figSize = [1500 1000];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% xyRatio = [15 10];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
 
 whiteLine = [];
 mapType = '';

@@ -2,6 +2,10 @@
 % Weiyi Ye @ Chenlab, ZIDD 2025/5/20
 
 function stringNote = ad_stringCombination (string, index)
+    if isempty(index)
+        stringNote = string + "[]";
+        return
+    end
     strIndex = compose("%d", index);
     joinedStr = strjoin(strIndex, " ");
     stringNote = string + joinedStr;

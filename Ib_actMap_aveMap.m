@@ -1,6 +1,11 @@
 
-colorRange_ave = [0 0.5];
-colorRange_act = [0 0.5];
+% colorRange_ave = [0 0.5];  % 旧版示例，当前 RGB 叠图由下方的增益控制
+% colorRange_act = [0 0.5];
+% aveGain = 5; actGain = 2;  % 实测示例
+aveGain = [];  % 留空沿用原有显示增益
+actGain = [];
+if isempty(aveGain), aveGain = 5; end
+if isempty(actGain), actGain = 2; end
 xyRatio = [1 1];
 figSize = [1000 1000];
 showXYTicks = false;
@@ -11,8 +16,8 @@ showColorbar = false;
 ave_proj = data.avg_projection;
 activityMap = data.activity_map;
 
-norAveProjection = ave_proj / max(ave_proj(:))*5; % 可以调整Ave projection的强度
-norActMap = activityMap / max(activityMap(:))*2; % 可以调整Activity map的强度
+norAveProjection = ave_proj / max(ave_proj(:))*aveGain; % 可以调整Ave projection的强度
+norActMap = activityMap / max(activityMap(:))*actGain; % 可以调整Activity map的强度
 
 % 步骤2：RGB colormap（绿色和红色）
 cmap_green = [linspace(0,0,256)', linspace(0,1,256)', linspace(0,0,256)']; % 黑->绿

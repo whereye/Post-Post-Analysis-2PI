@@ -6,19 +6,27 @@
 %% 输入参数
 showColorbar = true;
 colorMapType = 'turbo';% 常用colormap包括: 'jet', 'parula', 'hot', 'cool', 'turbo'
-colorLimits = [0, 0.5];
+% colorLimits = [0, 0.5];  % 实测示例
+colorLimits = [];  % [] 采用绘图函数默认值 [0 1]
 lineWidth = 1;
 
 format = 'png';
 resolution = 300;
-ROI_matrix = [8 16 21 36];
+% ROI_matrix = [8 16 21 36];  % 实测示例
+ROI_matrix = [];  % 需要单独绘制的 ROI 编号，留空则跳过
+if isempty(ROI_matrix)
+    disp('跳过 Ob，请先填写需要单独绘制的 ROI 编号。');
+    return
+end
+validateattributes(ROI_matrix, {'numeric'}, {'row','integer','positive','<=',size(data.correlationIndex,1)});
 for i = 1:length(ROI_matrix)
     ROI_index = ROI_matrix(i);
     ob_individualROI(data, showColorbar, colorMapType, colorLimits, lineWidth, ROI_index);
     ROI = sprintf("ROI%d",ROI_index);
     colorLimits_note = ad_stringCombination(" - colorBar ", colorLimits);
     lineWidth_note = ad_stringCombination(" - lineWidth ", lineWidth);
-    filename = ROI +" P15";
+    % filename = ROI + " P15";  % 实测示例
+    filename = ROI;
 
     ac_saveFigure(filename, format, resolution)
 end

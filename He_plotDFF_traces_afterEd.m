@@ -22,8 +22,10 @@ index = [ ];
 index_picked = index_delete;
 
 % 针对显示效果
-figSize = [1000 500];
-xyRatio = [10 5];
+% figSize = [1000 500];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% xyRatio = [10 5];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
 line = [];
 showXYTicks = true;
 showXYLabels = false;

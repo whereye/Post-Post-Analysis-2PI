@@ -1,5 +1,8 @@
 % clear index_delete;
-%% 刺激响应与分窗 AUC 示例流程
+%% 默认分析流程
+% 开始前在 analysisFileName.m 确认版本名。同名文件会被更新。
+% 如需刺激响应和分窗 AUC，分别设置 Ra 与 Kc 中的刺激帧及窗口。未设置时跳过。
+% 若汇总需要 data.mean_AUC，另行运行 Kb_calculateAUC_wholeTrace。
 Ba_copyData;
 Ca_maskCoordinates;
 Da_denoised_and_deconvolve;

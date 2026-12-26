@@ -20,15 +20,17 @@ dataMatrix = data.DFF;
 % dataMatrix = data.oasis.denoisedF;
 frameDuration = [];
 index = [];
-% index = [];
 
 % 针对显示效果
 % figSize = [400 300];
 % xyRatio = [4 3];
-figSize = [1000 500];
-xyRatio = [2 1];
+% figSize = [1000 500];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% xyRatio = [2 1];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
 
-line =[505 1001 1504 2007];
+% line = [505 1001 1504 2007];  % 实测示例
+line = [];  % [] 不画刺激标记线
 showXYTicks = true;
 
 showXYLabels = false;

@@ -34,17 +34,11 @@
 % 以上，Weiyi Ye @ Chenlab, ZIDD 2025/5/27
 
 %% 代码简介 by Weiyi Ye 2025/5/27
-% 本代码为大写字母系列唯一一个function，不进行运行，但是会贯彻所有大写字母代码；
+% 本函数由各分析步骤调用。
 % 本代码用于数据的保存
 
 function data = Aa_saveData(data)
-
-    % 请注意，后续代码中的【】内的变量为可以修改的内容，我会说明其含义，并注明格式并举例
-    
-    % 【filename】为保存经过上述处理的数据的文件名
-    % [e.g.] filename = 'AnalyzedData.mat'
-    % 则截止调用该代码之前的数据会被保存在当前文件夹的AnalyzedData.mat中
-    filename = 'AnalyzedData1.mat'; % 请输入'xxx.mat'，注意英文输入前后单引号
-    
+    % 在 analysisFileName.m 修改版本名。AAA_BatchEvent 自动读取同名文件。
+    filename = analysisFileName();
     save(filename, 'data');
 end

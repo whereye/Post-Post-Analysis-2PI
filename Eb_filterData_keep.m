@@ -7,7 +7,13 @@
 
 %% 输入参数【index】为需要保留的ROI的索引值
 % 输入格式举例：index = [2 3 5 7 11 13 17 19 23 29];
-index = 1:50;
+% index = 1:50;  % 实测示例
+index = [];  % 要保留的 ROI 编号，留空则跳过
+if isempty(index)
+    disp('跳过 Eb，请先填写要保留的 ROI 编号。');
+    return
+end
+validateattributes(index, {'numeric'}, {'row','integer','positive','<=',numel(data.cellMasks)});
 
 %% 运行保留所述索引值的代码，并将处理的过程写入到analyzedProcess中
 data = ea_filterData(data, index);

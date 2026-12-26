@@ -5,7 +5,7 @@ function data = ra_evokedNeuronExtract(data, stim_point, before_frame, after_fra
 % 输入：
 %   data          : 结构体，要求其中包含 data.GCaMPevent.eventFrame
 %   stim_point    : 1 × m double，每个刺激发生的 frame
-%   before_frame  : 刺激前纳入分析的 frame 数
+%   before_frame  : 起点 = 刺激帧 - before_frame，负数表示延后开始
 %   after_frame   : 刺激后纳入分析的 frame 数
 %
 % 输出：

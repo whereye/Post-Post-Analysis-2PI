@@ -5,7 +5,14 @@
 % 注：一般而言，是先运行了Pa_extractGCaMPevents.m之后，再进行删除；
 
 %% 输入Threshold，当event数量小于等于Threshold时，将该ROI删除
-thr_event_count = 2;
+% thr_event_count = 2;  % 实测示例
+thr_event_count = [];  % 删除 event 数量不超过该值的 ROI，留空则跳过
+if isempty(thr_event_count)
+    disp('跳过 Ed，请先填写event 数量阈值。');
+    return
+end
+validateattributes(thr_event_count, {'numeric'}, {'scalar','integer','nonnegative'});
+index_delete = [];  % 清空上一次筛选的编号
 
 index_delete_n = 1;
 for i = 1:length(data.GCaMPevent.eventFrame)
@@ -14,6 +21,10 @@ for i = 1:length(data.GCaMPevent.eventFrame)
         index_delete(index_delete_n) = i;
         index_delete_n = index_delete_n+1;
     end
+end
+if isempty(index_delete)
+    disp('没有需要删除的 ROI。');
+    return
 end
 He_plotDFF_traces_afterEd;
 %% 排除需要删除的索引值，得到需要保留的数据的索引值

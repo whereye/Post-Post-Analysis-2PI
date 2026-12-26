@@ -14,11 +14,14 @@
 
 roiColor = 'w';
 roiLineWidth = 1;
-figSize = [600 600];
-colorRange = [0 0.5];
+% figSize = [600 600];  % 实测示例
+figSize = [];  % [] 使用绘图函数默认尺寸
+% colorRange = [0 0.5];  % 实测示例
+colorRange = [];  % [] 使用绘图函数默认色标
 showXYTicks = false;
 showColorbar = false;
-xyRatio = [1 1];
+% xyRatio = [1 1];  % 实测示例
+xyRatio = [];  % [] 使用绘图函数默认比例
 
 %% 运行作图代码
 ia_aveProj_withROI(data, roiColor, roiLineWidth, figSize, colorRange, ...

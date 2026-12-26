@@ -10,7 +10,11 @@ function qe_wholeFrameMap(dataMatrix, figSize, colorRange, ...
 
     % 创建图形
     figure('Position', [800 300 figSize(1) figSize(2)]);
-    imagesc(dataMatrix, [colorRange(1), colorRange(2)]);
+    if isempty(colorRange)
+        imagesc(dataMatrix);
+    else
+        imagesc(dataMatrix, [colorRange(1), colorRange(2)]);
+    end
 
     % 应用 colormap
     colormap(mapType);
