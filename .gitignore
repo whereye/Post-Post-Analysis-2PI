@@ -1,0 +1,34 @@
+# MATLAB autosave and editor files
+*.asv
+*.m~
+*.autosave
+*.mex*
+slprj/
+
+# Local recordings and derived data
+*.[mM][aA][tT]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.h5
+*.hdf5
+*.avi
+*.zip
+*.fig
+*.png
+!docs/**/*.png
+Field_Name_*.xlsx
+~$*.xlsx
+/results/
+/data/
+
+# Install OASIS separately
+OASIS_matlab*/
+cvx/
+
+# Python and operating system files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+Thumbs.db
