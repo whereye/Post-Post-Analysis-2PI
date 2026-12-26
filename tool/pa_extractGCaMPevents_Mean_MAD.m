@@ -1,4 +1,4 @@
-function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
+function GCaMPevent = pa_extractGCaMPevents_Mean_MAD(data, c, dataMatrix)
     % 输入：
     % - data：结构体，包含 frameRate
     % - c：用于计算threshold的倍数因子
@@ -6,11 +6,11 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
 
     [n, N] = size(dataMatrix);
     frameRate = data.frameRate;
-    minFrames = ceil(1 * frameRate);  % event最短持续帧数
+    minFrames = ceil(0.3 * frameRate);  % event最短持续帧数
 
     % 初始化结构体
-%     GCaMPevent.DFF_mean = mean(dataMatrix, 2);
-    GCaMPevent.DFF_median = median(dataMatrix, 2);
+    GCaMPevent.DFF_mean = mean(dataMatrix, 2);
+%     GCaMPevent.DFF_median = median(dataMatrix, 2);
 
     % =======================  [MOD #1]  =======================
     % 原来：GCaMPevent.DFF_std = std(dataMatrix, 0, 2);
@@ -19,9 +19,9 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
     %      对高斯噪声：MAD ≈ 0.6745*std，所以除以 0.6745 得到等价 sigma
     GCaMPevent.DFF_mad = mad(dataMatrix, 1, 2) / 0.6745;   % [MOD]
     % ==========================================================
-    % 2026/1/4 发现之前的计算方式都是错误的（准确来说和我之前说的方式不一样），之前是直接系数乘以STD/MAD
-% 	GCaMPevent.threshold =  GCaMPevent.DFF_mean + c * GCaMPevent.DFF_mad;
-    GCaMPevent.threshold = GCaMPevent.DFF_median + c * GCaMPevent.DFF_mad;  % 2026/1/4 weiyi 将均值修改为中位数
+    % 阈值的基线与离散度分别由下方公式指定。
+	GCaMPevent.threshold =  GCaMPevent.DFF_mean + c * GCaMPevent.DFF_mad;
+%     GCaMPevent.threshold = GCaMPevent.DFF_median + c * GCaMPevent.DFF_mad;  % 2025/1/4 weiyi 将均值修改为中位数
     GCaMPevent.eventFrame = cell(1, n);
     GCaMPevent.eventAmp = cell(1, n);
     GCaMPevent.event_std = cell(1, n);
@@ -31,7 +31,7 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
     for i = 1:n
         trace = dataMatrix(i, :);
         thr = GCaMPevent.threshold(i);
-        medianVal = GCaMPevent.DFF_median(i);
+        meanVal = GCaMPevent.DFF_mean(i);
 
         % 标记所有大于阈值的点
         aboveThr = trace > thr;
@@ -44,7 +44,7 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
         validEvents = {};
         peaks = [];
         peakFrames = [];
-        medianEvents = {};
+        meanEvents = {};
 
         for j = 1:length(starts)
             segStart = starts(j);
@@ -60,14 +60,14 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
 
                 % 找event_mean: 以 mean 为下界，向两边扩展
                 left = peakFrames(end);
-                while left > 1 && trace(left) > medianVal
+                while left > 1 && trace(left) > meanVal
                     left = left - 1;
                 end
                 right = peakFrames(end);
-                while right < N && trace(right) > medianVal
+                while right < N && trace(right) > meanVal
                     right = right + 1;
                 end
-                medianEvents{end+1} = left:right;
+                meanEvents{end+1} = left:right;
             end
         end
 
@@ -75,6 +75,6 @@ function GCaMPevent = pa_extractGCaMPevents_MAD_MAD(data, c, dataMatrix)
         GCaMPevent.event_std{i} = validEvents;
         GCaMPevent.eventFrame{i} = peakFrames;
         GCaMPevent.eventAmp{i} = peaks;
-        GCaMPevent.event_mean{i} = medianEvents;
+        GCaMPevent.event_mean{i} = meanEvents;
     end
 end

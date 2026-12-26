@@ -13,7 +13,7 @@ spike = zeros(row, col);
 for i = progress(1 : row)
     y = source(i,:);
     
-    % 此处运行OASIS，参数为默认参数，可以进行修改（但是目前我并不是非常清楚如何修改） Weiyi 2025/5/27
+    % OASIS 参数见下方 deconvolveCa 调用。
     % 【可修改传递的参数】
     [c, s, options] = deconvolveCa(y, 'foopsi', 'ar1','thresholded', 'smin', 0.5, 'optimize_pars', true, 'optimize_b', true);
     denoisedF(i,:) = c';

@@ -1,5 +1,5 @@
 % 依次读取excel中的地址，然后生成一个汇总的.mat文件
-xlname ="H:\FLIT-B-ACC双光子\8#\20251224-术后 D7\1-浅层新视野\20251224-浅层新视野\export\Spontanous.xlsx";
+xlname = 'folders.xlsx'; % 请填写数据文件夹清单路径
 folder = readcell(xlname);
 folder = folder(~cellfun(@(x) isempty(x) || (isstring(x)&&strlength(x)==0), folder)); % 清理空行
 dataCount = numel(folder);
@@ -12,7 +12,7 @@ dataCollected = {'mean_corr',...
 
 dataSumName   = {'mean_corr','eventAmp','eventDuration','eventFreq','mean_AUC'};
 
-% 用“字段结构体”来存（更符合你后面 dataSum.(sumName) 的写法）
+% 按字段存储每个文件夹的统计值。
 dataSum = struct();
 for n = 1:numel(dataCollected)
     dataSum.(dataSumName{n}) = nan(dataCount,1);  % 默认 NaN
